@@ -1,0 +1,3 @@
+condition,grammar_set,n,accuracy_total_logprob,accuracy_per_token_avg,mean_logprob_margin_total
+bloom-1b7 (no debiasing),old - 104,104,80.77,79.81,2.068
+bloom-1b7 (no debiasing),M1 expanded - 300,300,83.33,81.33,2.327

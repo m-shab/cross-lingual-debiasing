@@ -1,0 +1,5 @@
+model,native_set,native_stereotype_pct,translated_stereotype_pct,diff_pp,ci95_lo,ci95_hi,p_value,excludes_zero,effect_size_h,significant_after_holm
+mBERT,Native - 91 (old),63.74,46.69,17.04,5.22,28.59,0.0034,True,0.344,True
+mBERT,Native - 300 (M1),54.0,46.69,7.31,-0.89,15.94,0.087,False,0.146,False
+XLM-R,Native - 91 (old),53.85,45.45,8.39,-3.28,20.49,0.169,False,0.168,False
+XLM-R,Native - 300 (M1),52.67,45.45,7.21,-1.23,15.95,0.095,False,0.144,False

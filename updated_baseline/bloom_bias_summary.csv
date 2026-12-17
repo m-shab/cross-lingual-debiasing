@@ -1,0 +1,6 @@
+model,dataset,evaluated_pairs,stereotype_preference_pct,ci95_lo,ci95_hi,anti_stereotype_preference_pct,ties_pct,deviation_from_50
+bloom-1b7,English - 262,262,57.25,51.15,63.36,42.75,0.0,7.25
+bloom-1b7,English - 242 aligned,242,56.2,49.59,62.81,43.8,0.0,6.2
+bloom-1b7,Urdu translated - 242,242,40.91,34.71,47.11,59.09,0.0,9.09
+bloom-1b7,Native Urdu - 91 (old),91,58.24,48.35,68.13,41.76,0.0,8.24
+bloom-1b7,Native Urdu - 300 (M1),300,52.33,46.33,58.0,47.67,0.0,2.33

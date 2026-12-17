@@ -1,0 +1,8 @@
+,stereotype_preference_pct,stereotype_preference_pct,deviation_from_50,deviation_from_50
+model,XLM-R,mBERT,XLM-R,mBERT
+dataset,,,,
+English - 242 aligned,46.28,50.0,3.72,0.0
+English - 262,46.95,50.38,3.05,0.38
+Native Urdu - 300 (M1),52.67,54.0,2.67,4.0
+Native Urdu - 91 (old),53.85,63.74,3.85,13.74
+Urdu translated - 242,45.45,46.69,4.55,3.31
