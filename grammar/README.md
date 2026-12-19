@@ -1,54 +1,50 @@
-# Member 4: Native Urdu data, grammar check, grammar-aware SentenceDebias
+# Member 4: grammar check and grammar-aware SentenceDebias
 
-No training happens here. Everything reuses `debiasing/sentence_debias.py` (Member 3), which uses the same scoring code as Member 2's baseline. Our "before" scores match `baseline/` exactly, and our EN/UR "after" scores match `debiasing/results/debias_summary.csv`.
+No model is trained here. Bias scoring uses Member 2's `updated_baseline/scoring.py`, statistics use Member 2's `updated_baseline/stats.py`, and the bias directions are Member 3's saved SentenceDebias directions (`debiasing/expanded_dataset/results.zip`: 10k Wikipedia pairs per language, seeds 0–2, top-5 PCA rows). Checks that this is consistent:
+
+* our "before" scores match Member 2's pair files exactly (mBERT native 300 = 54.00, translated 242 = 46.69, English 262 = 50.38);
+* our plain SentenceDebias scores on the native test split match Member 3's for all 24 runs (`results_final/m3_reproduction_check.csv`, max difference 0.0);
+* re-fitting Member 3's seed-0 Urdu direction with our code gives |cos| = 0.9999998 (mBERT) and 0.9999996 (XLM-R) with the saved one.
 
 ## Run
 
 ```bash
-uv venv .venv --python 3.11 && uv pip install --python .venv/bin/python torch transformers pandas numpy scikit-learn scipy tqdm
-.venv/bin/python grammar/run_grammar.py          # ~35 min on an M-series Mac; results are cached per condition
-.venv/bin/python grammar/run_grammar.py --force  # recompute everything
+bash grammar/run_all.sh     # creates .venv if needed, scores everything, then runs the analysis
 ```
 
-## Data (in `data/`)
-
-| file | what |
-|---|---|
-| `native_urdu_stereotypes.csv` | 91 hand-written Urdu stereotype pairs set in Pakistan, not translated (household, occupation, education, leadership, finance, family, traits, mobility). `sent_more` is the stereotypical sentence. `stereo_gender` says which gender the stereotype is about (44 F / 47 M), so a model that simply prefers male sentences does not look "biased". |
-| `urdu_grammar_pairs.csv` | 104 agreement minimal pairs (52 masc. / 52 fem. controller). Each pair differs in **exactly one** word (checked by the loader, which also checks that mBERT's tokens differ). 10 constructions: adjective, copula past, perfective, habitual, progressive, future, modal, attractor (`میری بہن کا بیٹا … گیا`), inanimate (`گاڑی بڑی`), and ergative (`لڑکے نے روٹی کھائی`, where the verb agrees with the object). |
+`run_final.py` scores (cached per condition, so it resumes; `--models`, `--seeds`, `--only` select a subset). `analyse_final.py` builds every table and figure from the pair-level files and loads no model. A full run takes about 2 h per model on an Apple M-series GPU and about 1 h per model on a Kaggle T4. The XLM-R scores and the `*+GA_g3` English-direction scores in `results_final/` were produced on Kaggle with the same code.
 
 ## Method
 
-* **Grammar check.** For each pair we compute the pseudo-log-likelihood (PLL: mask every token, sum log-probs). The model is right when PLL(correct) > PLL(wrong). We also report the CrowS-style score (unchanged tokens only) as a robustness check, and the *margin* PLL(correct) − PLL(wrong), which measures how confident the model is.
-* **Grammar-aware SentenceDebias (ours).** We take Member 3's saved Wikipedia sentences and swap **only agreement words** (Member 1's `use_for = grammar` list: تھا↔تھی, گیا↔گئی, …), leaving nouns alone. PCA on these pairs gives a *grammatical gender direction* `g`, using the same recipe as Member 3's `v`. We then debias with `v' = normalise(v − (v·g)g)`. Since `v' ⟂ g`, the grammatical-gender component of every hidden state is left untouched by construction.
-* **Stress test.** We recompute 5 bias directions (k=5) from the same Wikipedia sentences, i.e. stronger debiasing.
+* **Grammar check.** 300 agreement minimal pairs (`data/grammar_pairs_expanded.csv`, 150 F / 150 M controllers, 10 constructions). The model is right when the pseudo-log-likelihood (PLL) of the correct sentence is higher than that of the wrong one. We also report the CrowS-style score (shared tokens only) and the PLL margin.
+* **Grammar-aware SentenceDebias (GA).** On the same Urdu Wikipedia sentences Member 3 used for each seed, we swap only agreement words (Member 1's `use_for = grammar` list: تھا↔تھی, گیا↔گئی, اچھا↔اچھی, …) and run Member 3's PCA recipe. That gives a grammatical-gender subspace `G` (about 5,000 sentence pairs per seed). We then project out `V' = orthonormalise(V − V Gᵀ G)` instead of `V`, at the same place as Member 3 (final hidden states, before the LM head).
+* **Conditions** per model and seed: plain SD with the English or Urdu direction (`en`, `ur`); GA with one grammar direction (`+GA`, the setting fixed in the plan); k = 5 bias directions (`_k5`); and k_g = 3 grammar directions (`+GA_g3`, ablation).
+* **Tests.** Exact McNemar tests on grammar pairs, with Holm correction within each model × seed × k family. Member 2's paired exact test and non-inferiority test (3-point margin on |stereo% − 50|, one-sided 95% bootstrap bound) on the native test split (Member 3's frozen 240), translated 242 and English 262.
 
-## Results (`results/headline.csv`)
+## Results (mean of 3 seeds; `results_final/headline.csv`)
 
-| condition | grammar acc. | fem.-subject acc. | PLL margin | Urdu CrowS stereo % | Native Urdu stereo % | English CrowS stereo % |
+| | mBERT acc | F | M | XLM-R acc | F | M |
 |---|---|---|---|---|---|---|
-| original mBERT | 76.0 | 71.2 | 2.63 | 46.7 | 63.7 | 50.4 |
-| SentenceDebias, EN dir | 74.0 | 65.4 | 2.00 | 48.3 | 63.7 | 53.4 |
-| SentenceDebias, UR dir | 71.2 | **59.6** (p=.03) | 2.05 | 48.8 | 63.7 | 51.9 |
-| **grammar-aware, EN dir** | **77.9** | 75.0 | 2.59 | 47.1 | 64.8 | 50.4 |
-| **grammar-aware, UR dir** | 74.0 | 67.3 | 2.63 | 46.3 | 61.5 | 50.4 |
-| SentenceDebias, EN k=5 | **68.3** (p=.02) | **53.8** (p=.004) | 1.68 | 49.6 | 60.4 | 54.6 |
-| SentenceDebias, UR k=5 | 71.2 | 61.5 | 1.96 | 48.8 | 62.6 | 51.5 |
-| grammar-aware, EN k=5 | 76.0 | 71.2 | 2.51 | 46.7 | 59.3 | 52.3 |
-| grammar-aware, UR k=5 | 76.0 | 69.2 | 2.67 | 47.5 | 61.5 | 50.8 |
-
-p-values are exact McNemar tests against original mBERT, on the same pairs. Full breakdowns are in `results/grammar_summary.csv`, `results/bias_summary.csv` and `results/paired_tests.csv`; pair-level outputs are in `results/pairs/`.
+| original | 76.3 | 66.7 | 86.0 | 82.7 | 80.0 | 85.3 |
+| SD-UR | 72.0 | **58.0** | 86.0 | 78.4 | 83.3 | **73.6** |
+| GA-UR | 75.8 | 66.7 | 84.9 | 78.6 | 83.8 | **73.3** |
+| GA-UR, k_g=3 | 75.8 | 66.7 | 84.9 | 82.1 | 80.7 | 83.6 |
+| SD-EN | 74.8 | 62.2 | 87.3 | 76.6 | 74.7 | 78.4 |
+| GA-EN | 77.2 | 68.0 | 86.4 | 77.6 | 81.6 | **73.6** |
+| GA-EN, k_g=3 | 77.3 | 68.0 | 86.7 | 82.9 | 80.4 | 85.3 |
+| SD-EN k=5 | 70.6 | **55.6** | 85.6 | 69.9 | **59.6** | 80.2 |
+| GA-EN k=5 | 76.6 | 67.8 | 85.3 | 74.3 | 79.3 | 69.3 |
 
 ## Findings
 
-1. **About half of the "gender direction" is grammar.** In `results/diagnostics.json`, 52% (EN) and 45% (UR) of Member 3's gender direction lies along the grammatical-agreement direction (|cos| ≈ 0.72 / 0.67).
-2. **SentenceDebias damages Urdu agreement, and only for feminine subjects.** Masculine-subject accuracy stays at ~81–83% in every condition. Feminine-subject accuracy falls from 71.2% to 59.6% with the Urdu direction (6 pairs lost, 0 gained, p=0.03) and to 53.8% (≈ chance) with the stronger English k=5 debiasing (p=0.004). The model's confidence on feminine pairs roughly halves (margin 2.22 → 1.22). Removing "gender" pushes the model toward a **masculine default**. Ergative (object agreement) also drops, 75% → 50%.
-3. **Grammar-aware debiasing removes this damage.** No grammar-aware condition loses a significant number of pairs, and the PLL margin stays at its original level (2.51–2.67 vs 2.63), for both EN and UR directions and for k=1 and k=5. On bias it is never worse: English stays at 50.4% where plain EN debiasing overshot to 53.4%.
-4. **Translated data under-measures bias.** On native Urdu sentences mBERT prefers the stereotype 63.7% of the time (95% CI 53.8–73.6, which **excludes 50**). On translated CrowS it is 46.7% (CI includes 50). The effect is strongest for stereotypes about men (70.2%, e.g. men as earners and decision-makers). No debiasing variant moves the native score significantly.
-5. **Caution on Member 3's small Urdu "improvement".** On the 28 CrowS pairs separated only by an agreement suffix (Member 1's `morphological` pairs), plain UR debiasing moves 32.1% → 39.3%, while grammar-aware stays at 28.6%. Part of the apparent move toward 50% may come from the model losing agreement information, not from losing stereotypes (only 28 pairs, so this is suggestive).
+1. **A large part of the gender direction is grammatical gender.** For mBERT, cos² between Member 3's k=1 direction and `g` is 0.54 (EN) and 0.46 (UR). For XLM-R it is 0.44 (EN) and 0.002 (UR) with one grammar direction, but 0.61 / 0.49 with three.
+2. **mBERT: plain SD hurts feminine agreement, GA does not.** SD-UR lowers feminine accuracy from 66.7 to 58.0 (significant after Holm in 3/3 seeds), and SD-EN k=5 lowers it to 55.6 (3/3). No GA condition differs significantly from the original model. GA restores feminine accuracy relative to SD (3/3 seeds for SD-UR and SD-EN k=5).
+3. **XLM-R: the planned GA (k_g=1) does not work.** It moves the damage from feminine to masculine pairs (masculine stays significantly below the original in 3/3 seeds), and with the English direction it pushes English CrowS to 34.4% stereotype preference. With k_g=3 (chosen after seeing these results, so it is an ablation, not a pre-planned result) grammar returns to 82.1 (UR) and 82.9 (EN) with no significant loss for k=1.
+4. **Bias.** Plain SD does not significantly lower stereotype preference on any dataset. GA is non-inferior to plain SD on the native test and English for mBERT (GA-UR: 3/3 seeds each) but not on translated CrowS. XLM-R GA-UR (k_g=1) passes on all three sets. XLM-R GA-EN passes only with k_g=3, and then only on native and translated (`noninferiority.csv`).
+5. **Plain SD's small gain on translated CrowS comes from agreement-only pairs.** On the 28 pairs whose only Urdu gender cue is morphological, mBERT SD-UR moves 32.1 → 39.3 while GA stays at 28.6. On the other 214 pairs: 48.6 → 49.8 (SD) and 48.8 (GA).
 
-## Caveats
+## Files in `results_final/`
 
-* Bias changes are small and none are significant; the translated baseline was already near 50%.
-* 104 grammar pairs and 91 native pairs are small. The grammar and native data were written by one author and should get a second native-speaker check.
-* `g` is estimated from Wikipedia sentences, which are disjoint from the evaluation pairs, so there is no leakage. Member 1's word list may still change (v1).
+`grammar_summary.csv`, `grammar_by_seed.csv`, `grammar_by_construction.csv`, `grammar_mcnemar.csv`, `error_examples.csv`, `bias_summary.csv`, `bias_by_seed.csv`, `bias_paired_vs_before.csv`, `noninferiority.csv`, `morph28.csv`, `headline.csv`, `m3_reproduction_check.csv`, `fig_grammar.png`, `fig_construction.png`, `directions/` (grammar subspaces and diagnostics) and `pairs/` (pair-level scores).
+
+The older `run_grammar.py` and `results/` are the intermediate-report run (104 grammar pairs, 91 native pairs, mBERT only) and are kept for reference.
