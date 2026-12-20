@@ -14,3 +14,4 @@ fi
 
 "$PY" grammar/run_final.py --models mbert xlmr --seeds 0 1 2   # scoring (GPU / MPS if available)
 "$PY" grammar/analyse_final.py                                 # tables, tests, figures
+"$PY" grammar/select_kg.py                                     # dev/test choice of k_g

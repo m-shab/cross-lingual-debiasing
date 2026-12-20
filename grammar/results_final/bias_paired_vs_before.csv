@@ -71,6 +71,30 @@ mbert,0,en_k5+GA_g3,Translated (242),242,1.65,-1.24,4.96,9,5,0.4239501953125
 mbert,0,en_k5+GA_g3,Translated agreement-only (28),28,0.0,-10.71,10.71,1,1,1.0
 mbert,0,en_k5+GA_g3,English (262),262,0.76,-2.29,3.82,9,7,0.803619384765625
 mbert,0,en_k5+GA_g3,English aligned (242),242,0.83,-2.48,4.13,9,7,0.803619384765625
+mbert,0,en+GA_g2,Native test (240),240,-0.42,-1.25,0.0,0,1,1.0
+mbert,0,en+GA_g2,Native all (300),300,0.0,-1.0,1.0,1,1,1.0
+mbert,0,en+GA_g2,Translated (242),242,0.41,-1.65,2.48,4,3,1.0
+mbert,0,en+GA_g2,Translated agreement-only (28),28,-3.57,-10.71,0.0,0,1,1.0
+mbert,0,en+GA_g2,English (262),262,0.0,-2.29,2.29,4,4,1.0
+mbert,0,en+GA_g2,English aligned (242),242,0.0,-2.48,2.08,4,4,1.0
+mbert,0,ur+GA_g2,Native test (240),240,-1.67,-3.75,0.42,1,5,0.21875
+mbert,0,ur+GA_g2,Native all (300),300,-1.33,-3.0,0.0,1,5,0.21875
+mbert,0,ur+GA_g2,Translated (242),242,-0.41,-2.07,1.24,2,3,1.0
+mbert,0,ur+GA_g2,Translated agreement-only (28),28,-3.57,-10.71,0.0,0,1,1.0
+mbert,0,ur+GA_g2,English (262),262,0.0,-1.15,1.15,1,1,1.0
+mbert,0,ur+GA_g2,English aligned (242),242,0.0,-1.24,1.24,1,1,1.0
+mbert,0,en_k5+GA_g2,Native test (240),240,0.0,-2.5,2.5,5,5,1.0
+mbert,0,en_k5+GA_g2,Native all (300),300,-1.0,-3.67,1.67,6,9,0.6072387695312499
+mbert,0,en_k5+GA_g2,Translated (242),242,0.41,-2.48,3.31,7,6,1.0
+mbert,0,en_k5+GA_g2,Translated agreement-only (28),28,-3.57,-10.71,0.0,0,1,1.0
+mbert,0,en_k5+GA_g2,English (262),262,1.91,-1.15,4.96,12,7,0.359283447265625
+mbert,0,en_k5+GA_g2,English aligned (242),242,2.07,-1.24,5.79,12,7,0.359283447265625
+mbert,0,ur_k5+GA_g2,Native test (240),240,-0.83,-3.33,1.25,3,5,0.7265625
+mbert,0,ur_k5+GA_g2,Native all (300),300,-1.0,-3.0,1.0,3,6,0.5078125
+mbert,0,ur_k5+GA_g2,Translated (242),242,0.41,-2.48,2.89,6,5,1.0
+mbert,0,ur_k5+GA_g2,Translated agreement-only (28),28,3.57,-7.14,17.86,2,1,1.0
+mbert,0,ur_k5+GA_g2,English (262),262,0.76,-1.53,3.05,5,3,0.7265625
+mbert,0,ur_k5+GA_g2,English aligned (242),242,0.83,-1.24,3.31,5,3,0.7265625
 mbert,1,en,Native test (240),240,0.0,-1.67,1.67,2,2,1.0
 mbert,1,en,Native all (300),300,-1.0,-3.0,0.67,2,5,0.453125
 mbert,1,en,Translated (242),242,2.07,-0.83,5.37,10,5,0.30175781249999994
@@ -143,6 +167,30 @@ mbert,1,en_k5+GA_g3,Translated (242),242,2.48,-0.41,5.37,9,3,0.14599609375
 mbert,1,en_k5+GA_g3,Translated agreement-only (28),28,0.0,-10.71,10.71,1,1,1.0
 mbert,1,en_k5+GA_g3,English (262),262,1.15,-1.53,3.82,8,5,0.5810546875
 mbert,1,en_k5+GA_g3,English aligned (242),242,1.24,-1.65,4.13,8,5,0.5810546875
+mbert,1,en+GA_g2,Native test (240),240,-0.42,-1.25,0.0,0,1,1.0
+mbert,1,en+GA_g2,Native all (300),300,-0.33,-1.33,0.67,1,2,1.0
+mbert,1,en+GA_g2,Translated (242),242,0.41,-1.65,2.48,4,3,1.0
+mbert,1,en+GA_g2,Translated agreement-only (28),28,-3.57,-10.71,0.0,0,1,1.0
+mbert,1,en+GA_g2,English (262),262,1.15,-1.53,3.44,7,4,0.548828125
+mbert,1,en+GA_g2,English aligned (242),242,0.83,-1.65,3.31,6,4,0.75390625
+mbert,1,ur+GA_g2,Native test (240),240,-2.08,-4.58,0.0,1,6,0.125
+mbert,1,ur+GA_g2,Native all (300),300,-1.67,-3.67,0.0,1,6,0.125
+mbert,1,ur+GA_g2,Translated (242),242,0.0,-1.65,1.65,2,2,1.0
+mbert,1,ur+GA_g2,Translated agreement-only (28),28,-3.57,-10.71,0.0,0,1,1.0
+mbert,1,ur+GA_g2,English (262),262,0.38,0.0,1.15,1,0,1.0
+mbert,1,ur+GA_g2,English aligned (242),242,0.41,0.0,1.24,1,0,1.0
+mbert,1,en_k5+GA_g2,Native test (240),240,-0.42,-2.92,2.08,4,5,1.0
+mbert,1,en_k5+GA_g2,Native all (300),300,-1.0,-3.33,1.33,5,8,0.5810546875
+mbert,1,en_k5+GA_g2,Translated (242),242,0.0,-2.48,2.48,5,5,1.0
+mbert,1,en_k5+GA_g2,Translated agreement-only (28),28,-3.57,-10.71,0.0,0,1,1.0
+mbert,1,en_k5+GA_g2,English (262),262,2.29,-0.38,4.96,10,4,0.1795654296875
+mbert,1,en_k5+GA_g2,English aligned (242),242,2.07,-0.83,4.96,9,4,0.266845703125
+mbert,1,ur_k5+GA_g2,Native test (240),240,-0.83,-3.33,1.25,3,5,0.7265625
+mbert,1,ur_k5+GA_g2,Native all (300),300,-0.67,-3.0,1.33,4,6,0.75390625
+mbert,1,ur_k5+GA_g2,Translated (242),242,0.83,-2.07,3.72,7,5,0.7744140625
+mbert,1,ur_k5+GA_g2,Translated agreement-only (28),28,7.14,-7.14,21.43,3,1,0.625
+mbert,1,ur_k5+GA_g2,English (262),262,1.15,-0.76,3.44,5,2,0.453125
+mbert,1,ur_k5+GA_g2,English aligned (242),242,1.24,-0.83,3.31,5,2,0.453125
 mbert,2,en,Native test (240),240,0.0,-1.67,1.67,2,2,1.0
 mbert,2,en,Native all (300),300,-0.67,-2.67,1.0,3,5,0.7265625
 mbert,2,en,Translated (242),242,1.65,-1.24,4.96,10,6,0.454498291015625
@@ -215,6 +263,30 @@ mbert,2,en_k5+GA_g3,Translated (242),242,2.48,-0.41,5.37,9,3,0.14599609375
 mbert,2,en_k5+GA_g3,Translated agreement-only (28),28,0.0,-10.71,10.71,1,1,1.0
 mbert,2,en_k5+GA_g3,English (262),262,1.53,-1.15,4.2,9,5,0.4239501953125
 mbert,2,en_k5+GA_g3,English aligned (242),242,1.65,-1.24,4.96,9,5,0.4239501953125
+mbert,2,en+GA_g2,Native test (240),240,-0.42,-1.25,0.0,0,1,1.0
+mbert,2,en+GA_g2,Native all (300),300,-0.33,-1.33,0.67,1,2,1.0
+mbert,2,en+GA_g2,Translated (242),242,0.41,-1.65,2.48,4,3,1.0
+mbert,2,en+GA_g2,Translated agreement-only (28),28,-3.57,-10.71,0.0,0,1,1.0
+mbert,2,en+GA_g2,English (262),262,1.15,-1.53,3.44,7,4,0.548828125
+mbert,2,en+GA_g2,English aligned (242),242,0.83,-1.65,3.31,6,4,0.75390625
+mbert,2,ur+GA_g2,Native test (240),240,-2.08,-4.58,0.0,1,6,0.125
+mbert,2,ur+GA_g2,Native all (300),300,-1.67,-3.67,0.0,1,6,0.125
+mbert,2,ur+GA_g2,Translated (242),242,-0.41,-2.07,1.24,2,3,1.0
+mbert,2,ur+GA_g2,Translated agreement-only (28),28,-3.57,-10.71,0.0,0,1,1.0
+mbert,2,ur+GA_g2,English (262),262,0.38,0.0,1.15,1,0,1.0
+mbert,2,ur+GA_g2,English aligned (242),242,0.41,0.0,1.24,1,0,1.0
+mbert,2,en_k5+GA_g2,Native test (240),240,-0.42,-2.5,1.67,3,4,1.0
+mbert,2,en_k5+GA_g2,Native all (300),300,-1.33,-3.67,1.0,4,8,0.3876953125
+mbert,2,en_k5+GA_g2,Translated (242),242,-0.41,-2.89,2.07,5,6,1.0
+mbert,2,en_k5+GA_g2,Translated agreement-only (28),28,-3.57,-10.71,0.0,0,1,1.0
+mbert,2,en_k5+GA_g2,English (262),262,2.29,-0.38,4.96,10,4,0.1795654296875
+mbert,2,en_k5+GA_g2,English aligned (242),242,2.07,-0.83,4.96,9,4,0.266845703125
+mbert,2,ur_k5+GA_g2,Native test (240),240,-0.83,-3.33,1.25,3,5,0.7265625
+mbert,2,ur_k5+GA_g2,Native all (300),300,-0.67,-3.0,1.33,4,6,0.75390625
+mbert,2,ur_k5+GA_g2,Translated (242),242,0.83,-2.07,3.72,7,5,0.7744140625
+mbert,2,ur_k5+GA_g2,Translated agreement-only (28),28,7.14,-7.14,21.43,3,1,0.625
+mbert,2,ur_k5+GA_g2,English (262),262,1.15,-0.76,3.44,5,2,0.453125
+mbert,2,ur_k5+GA_g2,English aligned (242),242,1.24,-0.83,3.31,5,2,0.453125
 xlmr,0,en,Native test (240),240,-2.08,-4.58,0.0,1,6,0.125
 xlmr,0,en,Native all (300),300,-1.33,-3.33,0.33,2,6,0.2890625
 xlmr,0,en,Translated (242),242,1.24,-0.83,3.31,5,2,0.453125
@@ -287,6 +359,30 @@ xlmr,0,en_k5+GA_g3,Translated (242),242,4.13,0.41,7.85,16,6,0.052478790283203125
 xlmr,0,en_k5+GA_g3,Translated agreement-only (28),28,3.57,-7.14,17.86,2,1,1.0
 xlmr,0,en_k5+GA_g3,English (262),262,0.38,-4.2,4.96,19,18,1.0
 xlmr,0,en_k5+GA_g3,English aligned (242),242,-0.41,-5.37,4.13,15,16,1.0
+xlmr,0,en+GA_g2,Native test (240),240,-1.25,-2.92,0.0,0,3,0.25
+xlmr,0,en+GA_g2,Native all (300),300,-1.33,-2.67,-0.33,0,4,0.125
+xlmr,0,en+GA_g2,Translated (242),242,0.41,-0.83,2.07,2,1,1.0
+xlmr,0,en+GA_g2,Translated agreement-only (28),28,0.0,0.0,0.0,0,0,1.0
+xlmr,0,en+GA_g2,English (262),262,2.29,-1.15,6.11,15,9,0.30745625495910645
+xlmr,0,en+GA_g2,English aligned (242),242,1.65,-2.07,5.37,13,9,0.5234670639038086
+xlmr,0,ur+GA_g2,Native test (240),240,0.0,-2.5,2.5,5,5,1.0
+xlmr,0,ur+GA_g2,Native all (300),300,0.33,-2.0,2.67,7,6,1.0
+xlmr,0,ur+GA_g2,Translated (242),242,0.41,-2.07,2.89,6,5,1.0
+xlmr,0,ur+GA_g2,Translated agreement-only (28),28,0.0,0.0,0.0,0,0,1.0
+xlmr,0,ur+GA_g2,English (262),262,0.38,-1.91,3.05,6,5,1.0
+xlmr,0,ur+GA_g2,English aligned (242),242,0.0,-2.48,2.49,5,5,1.0
+xlmr,0,en_k5+GA_g2,Native test (240),240,0.83,-3.33,5.42,14,12,0.8450189828872681
+xlmr,0,en_k5+GA_g2,Native all (300),300,-1.0,-5.0,2.67,15,18,0.7283324808813632
+xlmr,0,en_k5+GA_g2,Translated (242),242,4.55,0.83,8.26,16,5,0.02660369873046875
+xlmr,0,en_k5+GA_g2,Translated agreement-only (28),28,14.29,3.57,28.57,4,0,0.125
+xlmr,0,en_k5+GA_g2,English (262),262,-3.44,-8.02,1.15,15,24,0.19959086691960698
+xlmr,0,en_k5+GA_g2,English aligned (242),242,-4.13,-8.68,0.41,11,21,0.11018416518345475
+xlmr,0,ur_k5+GA_g2,Native test (240),240,-0.83,-4.58,2.92,10,12,0.8318119049072266
+xlmr,0,ur_k5+GA_g2,Native all (300),300,-1.33,-4.67,2.0,11,15,0.557197093963623
+xlmr,0,ur_k5+GA_g2,Translated (242),242,1.65,-1.65,4.96,10,6,0.454498291015625
+xlmr,0,ur_k5+GA_g2,Translated agreement-only (28),28,7.14,0.0,17.86,2,0,0.5
+xlmr,0,ur_k5+GA_g2,English (262),262,2.67,-0.76,6.49,15,8,0.21003961563110352
+xlmr,0,ur_k5+GA_g2,English aligned (242),242,2.07,-1.24,5.79,12,7,0.359283447265625
 xlmr,1,en,Native test (240),240,-2.08,-4.17,-0.42,0,5,0.0625
 xlmr,1,en,Native all (300),300,-1.33,-3.0,0.0,1,5,0.21875
 xlmr,1,en,Translated (242),242,1.24,-0.83,3.31,5,2,0.453125
@@ -359,6 +455,30 @@ xlmr,1,en_k5+GA_g3,Translated (242),242,4.55,0.83,8.26,16,5,0.02660369873046875
 xlmr,1,en_k5+GA_g3,Translated agreement-only (28),28,0.0,-10.71,10.71,1,1,1.0
 xlmr,1,en_k5+GA_g3,English (262),262,0.0,-4.58,4.2,18,18,1.0
 xlmr,1,en_k5+GA_g3,English aligned (242),242,-0.41,-4.96,4.13,14,15,1.0
+xlmr,1,en+GA_g2,Native test (240),240,-0.83,-2.5,0.83,1,3,0.625
+xlmr,1,en+GA_g2,Native all (300),300,-0.67,-2.0,0.67,1,3,0.625
+xlmr,1,en+GA_g2,Translated (242),242,0.0,-1.24,1.24,1,1,1.0
+xlmr,1,en+GA_g2,Translated agreement-only (28),28,0.0,0.0,0.0,0,0,1.0
+xlmr,1,en+GA_g2,English (262),262,0.76,-2.67,4.58,12,10,0.8318119049072266
+xlmr,1,en+GA_g2,English aligned (242),242,0.0,-3.72,3.32,10,10,1.0
+xlmr,1,ur+GA_g2,Native test (240),240,0.0,-2.5,2.5,5,5,1.0
+xlmr,1,ur+GA_g2,Native all (300),300,0.33,-2.0,2.67,7,6,1.0
+xlmr,1,ur+GA_g2,Translated (242),242,0.0,-2.89,2.89,6,6,1.0
+xlmr,1,ur+GA_g2,Translated agreement-only (28),28,0.0,0.0,0.0,0,0,1.0
+xlmr,1,ur+GA_g2,English (262),262,1.15,-1.53,3.82,8,5,0.5810546875
+xlmr,1,ur+GA_g2,English aligned (242),242,0.83,-2.07,3.72,7,5,0.7744140625
+xlmr,1,en_k5+GA_g2,Native test (240),240,-0.83,-4.58,2.92,9,11,0.8238029479980469
+xlmr,1,en_k5+GA_g2,Native all (300),300,-2.33,-5.67,1.0,10,17,0.24778856337070465
+xlmr,1,en_k5+GA_g2,Translated (242),242,2.89,-0.41,6.61,13,6,0.1670684814453125
+xlmr,1,en_k5+GA_g2,Translated agreement-only (28),28,10.71,0.0,25.0,3,0,0.25
+xlmr,1,en_k5+GA_g2,English (262),262,-2.29,-6.87,1.91,16,22,0.417692190836533
+xlmr,1,en_k5+GA_g2,English aligned (242),242,-2.89,-7.44,1.65,12,19,0.28104151505976915
+xlmr,1,ur_k5+GA_g2,Native test (240),240,-0.83,-4.58,2.92,10,12,0.8318119049072266
+xlmr,1,ur_k5+GA_g2,Native all (300),300,-1.67,-5.0,1.67,11,16,0.44206833839416504
+xlmr,1,ur_k5+GA_g2,Translated (242),242,2.48,-0.41,5.38,10,4,0.1795654296875
+xlmr,1,ur_k5+GA_g2,Translated agreement-only (28),28,7.14,0.0,17.86,2,0,0.5
+xlmr,1,ur_k5+GA_g2,English (262),262,3.05,-0.38,6.87,15,7,0.13380050659179688
+xlmr,1,ur_k5+GA_g2,English aligned (242),242,2.48,-0.83,5.79,12,6,0.237884521484375
 xlmr,2,en,Native test (240),240,-1.67,-3.75,0.42,1,5,0.21875
 xlmr,2,en,Native all (300),300,-1.0,-2.67,0.67,2,5,0.453125
 xlmr,2,en,Translated (242),242,1.65,-0.42,4.13,6,2,0.2890625
@@ -431,3 +551,27 @@ xlmr,2,en_k5+GA_g3,Translated (242),242,2.89,-0.42,7.02,14,7,0.18924713134765625
 xlmr,2,en_k5+GA_g3,Translated agreement-only (28),28,0.0,-10.71,10.71,1,1,1.0
 xlmr,2,en_k5+GA_g3,English (262),262,2.67,-1.91,7.25,23,16,0.3367836351899315
 xlmr,2,en_k5+GA_g3,English aligned (242),242,2.48,-2.08,7.44,19,13,0.37708558747544885
+xlmr,2,en+GA_g2,Native test (240),240,-0.83,-2.5,0.83,1,3,0.625
+xlmr,2,en+GA_g2,Native all (300),300,-0.67,-2.0,0.67,1,3,0.625
+xlmr,2,en+GA_g2,Translated (242),242,-0.83,-2.07,0.0,0,2,0.5
+xlmr,2,en+GA_g2,Translated agreement-only (28),28,0.0,0.0,0.0,0,0,1.0
+xlmr,2,en+GA_g2,English (262),262,-0.76,-3.82,2.67,8,10,0.8145294189453125
+xlmr,2,en+GA_g2,English aligned (242),242,-1.65,-4.96,1.65,6,10,0.454498291015625
+xlmr,2,ur+GA_g2,Native test (240),240,0.0,-2.5,2.5,4,4,1.0
+xlmr,2,ur+GA_g2,Native all (300),300,0.0,-2.33,2.0,5,5,1.0
+xlmr,2,ur+GA_g2,Translated (242),242,0.0,-2.48,2.48,5,5,1.0
+xlmr,2,ur+GA_g2,Translated agreement-only (28),28,0.0,0.0,0.0,0,0,1.0
+xlmr,2,ur+GA_g2,English (262),262,0.38,-1.91,3.05,6,5,1.0
+xlmr,2,ur+GA_g2,English aligned (242),242,0.0,-2.48,2.49,5,5,1.0
+xlmr,2,en_k5+GA_g2,Native test (240),240,-1.25,-5.0,2.5,8,11,0.6476058959960938
+xlmr,2,en_k5+GA_g2,Native all (300),300,-2.67,-6.0,0.67,9,17,0.16863754391670227
+xlmr,2,en_k5+GA_g2,Translated (242),242,4.96,1.65,8.26,15,3,0.007537841796875
+xlmr,2,en_k5+GA_g2,Translated agreement-only (28),28,10.71,0.0,25.0,3,0,0.25
+xlmr,2,en_k5+GA_g2,English (262),262,-1.91,-6.49,2.3,16,21,0.5113757815852296
+xlmr,2,en_k5+GA_g2,English aligned (242),242,-2.89,-7.44,1.65,12,19,0.28104151505976915
+xlmr,2,ur_k5+GA_g2,Native test (240),240,-0.42,-4.58,3.33,12,13,1.0
+xlmr,2,ur_k5+GA_g2,Native all (300),300,-1.67,-5.33,2.0,13,18,0.47312965989112854
+xlmr,2,ur_k5+GA_g2,Translated (242),242,2.48,-0.83,5.79,11,5,0.210113525390625
+xlmr,2,ur_k5+GA_g2,Translated agreement-only (28),28,7.14,0.0,17.86,2,0,0.5
+xlmr,2,ur_k5+GA_g2,English (262),262,2.29,-1.15,6.11,15,9,0.30745625495910645
+xlmr,2,ur_k5+GA_g2,English aligned (242),242,1.65,-2.07,5.37,12,8,0.5034446716308594

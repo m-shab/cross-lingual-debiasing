@@ -42,7 +42,8 @@ M3_ZIP = os.path.join(ROOT, "debiasing", "expanded_dataset", "results.zip")
 SEEDS = [0, 1, 2]
 MODEL_LABEL = {"mbert": "mBERT", "xlmr": "XLM-R"}
 CONDS = ["before", "en", "ur", "en+GA", "ur+GA", "en_k5", "ur_k5", "en_k5+GA", "ur_k5+GA",
-         "ur+GA_g3", "ur_k5+GA_g3", "en+GA_g3", "en_k5+GA_g3"]
+         "ur+GA_g3", "ur_k5+GA_g3", "en+GA_g3", "en_k5+GA_g3",
+         "en+GA_g2", "ur+GA_g2", "en_k5+GA_g2", "ur_k5+GA_g2"]
 
 
 def tag(c):
@@ -202,7 +203,7 @@ def main():
                     prow.append({"model": m, "seed": s, "condition": c, "dataset": dname,
                                  **stats.paired_exact_test(B[(m, s, "before")][dname], B[(m, s, c)][dname])})
             for sd_c in ("en", "ur", "en_k5", "ur_k5"):
-                for ga_c in (sd_c + "+GA", sd_c + "+GA_g3"):
+                for ga_c in (sd_c + "+GA", sd_c + "+GA_g2", sd_c + "+GA_g3"):
                     for dname in B[(m, s, sd_c)]:
                         ni.append({"model": m, "seed": s, "reference": sd_c, "candidate": ga_c, "dataset": dname,
                                    **stats.noninferiority_test(B[(m, s, sd_c)][dname], B[(m, s, ga_c)][dname])})
@@ -262,10 +263,10 @@ def figures(models, gsum, cons):
     import matplotlib.pyplot as plt
     plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False})
     # ---- Fig 1: feminine / masculine accuracy for before, SD and GA (k=1 and k=5, Urdu and English direction)
-    conds = [("before", "Original"), ("ur", "SD-UR"), ("ur+GA", "GA-UR"), ("ur+GA_g3", "GA3-UR"),
-             ("en", "SD-EN"), ("en+GA", "GA-EN"), ("en+GA_g3", "GA3-EN"),
+    conds = [("before", "Original"), ("ur", "SD-UR"), ("ur+GA", "GA-UR"), ("ur+GA_g2", "GA2-UR"),
+             ("en", "SD-EN"), ("en+GA", "GA-EN"), ("en+GA_g2", "GA2-EN"),
              ("ur_k5", "SD-UR k5"), ("ur_k5+GA", "GA-UR k5"), ("en_k5", "SD-EN k5"), ("en_k5+GA", "GA-EN k5")]
-    colors = {"Original": "#7f7f7f", "SD": "#d55e00", "GA": "#0072b2", "GA3": "#56b4e9"}
+    colors = {"Original": "#7f7f7f", "SD": "#d55e00", "GA": "#0072b2", "GA2": "#56b4e9"}
     fig, axes = plt.subplots(len(models), 2, figsize=(7.0, 2.2 * len(models)), sharey=True, squeeze=False)
     for i, m in enumerate(models):
         for j, (col, lab) in enumerate((("acc_F", "Feminine agreement"), ("acc_M", "Masculine agreement"))):

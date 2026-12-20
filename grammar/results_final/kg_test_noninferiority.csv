@@ -1,0 +1,73 @@
+model,seed,reference,candidate,dataset,n_paired,reference_deviation_from_50,candidate_deviation_from_50,point_estimate_diff,upper_bound_95,margin,non_inferior
+mbert,0,en,en+GA,Native test (240),240,2.92,2.5,-0.42,0.83,3.0,True
+mbert,0,en,en+GA,Translated (242),242,1.65,2.89,1.24,3.31,3.0,False
+mbert,0,en,en+GA,English (262),262,3.44,0.38,-3.05,3.44,3.0,False
+mbert,0,ur,ur+GA,Native test (240),240,2.5,0.83,-1.67,2.5,3.0,True
+mbert,0,ur,ur+GA,Translated (242),242,1.24,3.72,2.48,4.55,3.0,False
+mbert,0,ur,ur+GA,English (262),262,1.91,0.38,-1.53,2.29,3.0,True
+mbert,0,en_k5,en_k5+GA,Native test (240),240,2.5,2.92,0.42,2.5,3.0,True
+mbert,0,en_k5,en_k5+GA,Translated (242),242,0.41,3.31,2.89,4.55,3.0,False
+mbert,0,en_k5,en_k5+GA,English (262),262,4.58,2.29,-2.29,1.91,3.0,True
+mbert,0,ur_k5,ur_k5+GA,Native test (240),240,2.5,2.08,-0.42,2.08,3.0,True
+mbert,0,ur_k5,ur_k5+GA,Translated (242),242,1.24,2.48,1.24,3.72,3.0,False
+mbert,0,ur_k5,ur_k5+GA,English (262),262,1.53,0.76,-0.76,1.91,3.0,True
+mbert,1,en,en+GA,Native test (240),240,2.92,2.5,-0.42,0.83,3.0,True
+mbert,1,en,en+GA,Translated (242),242,1.24,3.31,2.07,4.13,3.0,False
+mbert,1,en,en+GA,English (262),262,3.44,1.53,-1.91,2.29,3.0,True
+mbert,1,ur,ur+GA,Native test (240),240,3.33,0.83,-2.5,2.92,3.0,True
+mbert,1,ur,ur+GA,Translated (242),242,1.24,3.31,2.07,4.13,3.0,False
+mbert,1,ur,ur+GA,English (262),262,1.53,0.76,-0.76,1.91,3.0,True
+mbert,1,en_k5,en_k5+GA,Native test (240),240,1.25,2.5,1.25,2.92,3.0,True
+mbert,1,en_k5,en_k5+GA,Translated (242),242,0.0,3.31,3.31,5.37,3.0,False
+mbert,1,en_k5,en_k5+GA,English (262),262,4.96,3.05,-1.91,1.15,3.0,True
+mbert,1,ur_k5,ur_k5+GA,Native test (240),240,2.92,1.67,-1.25,1.67,3.0,True
+mbert,1,ur_k5,ur_k5+GA,Translated (242),242,1.24,2.48,1.24,3.72,3.0,False
+mbert,1,ur_k5,ur_k5+GA,English (262),262,1.53,0.76,-0.76,1.91,3.0,True
+mbert,2,en,en+GA,Native test (240),240,2.92,2.5,-0.42,0.83,3.0,True
+mbert,2,en,en+GA,Translated (242),242,1.65,2.89,1.24,3.31,3.0,False
+mbert,2,en,en+GA,English (262),262,3.44,1.53,-1.91,2.29,3.0,True
+mbert,2,ur,ur+GA,Native test (240),240,2.92,0.83,-2.08,2.5,3.0,True
+mbert,2,ur,ur+GA,Translated (242),242,1.65,3.72,2.07,4.55,3.0,False
+mbert,2,ur,ur+GA,English (262),262,1.53,0.76,-0.76,1.91,3.0,True
+mbert,2,en_k5,en_k5+GA,Native test (240),240,2.08,2.5,0.42,2.08,3.0,True
+mbert,2,en_k5,en_k5+GA,Translated (242),242,0.41,3.31,2.89,5.37,3.0,False
+mbert,2,en_k5,en_k5+GA,English (262),262,4.96,2.67,-2.29,1.53,3.0,True
+mbert,2,ur_k5,ur_k5+GA,Native test (240),240,2.5,2.08,-0.42,2.08,3.0,True
+mbert,2,ur_k5,ur_k5+GA,Translated (242),242,0.83,2.48,1.65,4.13,3.0,False
+mbert,2,ur_k5,ur_k5+GA,English (262),262,1.53,0.76,-0.76,1.91,3.0,True
+xlmr,0,en,en+GA_g2,Native test (240),240,0.42,0.42,0.0,1.67,3.0,True
+xlmr,0,en,en+GA_g2,Translated (242),242,3.31,4.13,0.83,2.48,3.0,True
+xlmr,0,en,en+GA_g2,English (262),262,4.58,0.76,-3.82,3.05,3.0,False
+xlmr,0,ur,ur+GA_g2,Native test (240),240,0.0,1.67,1.67,4.17,3.0,False
+xlmr,0,ur,ur+GA_g2,Translated (242),242,4.96,4.13,-0.83,2.89,3.0,True
+xlmr,0,ur,ur+GA_g2,English (262),262,4.58,2.67,-1.91,2.29,3.0,True
+xlmr,0,en_k5,en_k5+GA_g2,Native test (240),240,2.92,2.5,-0.42,2.92,3.0,True
+xlmr,0,en_k5,en_k5+GA_g2,Translated (242),242,2.07,0.0,-2.07,3.31,3.0,False
+xlmr,0,en_k5,en_k5+GA_g2,English (262),262,4.58,6.49,1.91,4.96,3.0,False
+xlmr,0,ur_k5,ur_k5+GA_g2,Native test (240),240,1.25,0.83,-0.42,3.75,3.0,False
+xlmr,0,ur_k5,ur_k5+GA_g2,Translated (242),242,1.24,2.89,1.65,4.13,3.0,False
+xlmr,0,ur_k5,ur_k5+GA_g2,English (262),262,0.76,0.38,-0.38,3.05,3.0,False
+xlmr,1,en,en+GA_g2,Native test (240),240,0.42,0.83,0.42,2.08,3.0,True
+xlmr,1,en,en+GA_g2,Translated (242),242,3.31,4.55,1.24,2.89,3.0,True
+xlmr,1,en,en+GA_g2,English (262),262,4.58,2.29,-2.29,1.91,3.0,True
+xlmr,1,ur,ur+GA_g2,Native test (240),240,0.0,1.67,1.67,4.17,3.0,False
+xlmr,1,ur,ur+GA_g2,Translated (242),242,4.55,4.55,0.0,3.72,3.0,False
+xlmr,1,ur,ur+GA_g2,English (262),262,4.58,1.91,-2.67,2.29,3.0,True
+xlmr,1,en_k5,en_k5+GA_g2,Native test (240),240,2.08,0.83,-1.25,2.92,3.0,True
+xlmr,1,en_k5,en_k5+GA_g2,Translated (242),242,2.07,1.65,-0.41,4.96,3.0,False
+xlmr,1,en_k5,en_k5+GA_g2,English (262),262,3.05,5.34,2.29,5.34,3.0,False
+xlmr,1,ur_k5,ur_k5+GA_g2,Native test (240),240,1.25,0.83,-0.42,3.75,3.0,False
+xlmr,1,ur_k5,ur_k5+GA_g2,Translated (242),242,1.24,2.07,0.83,3.31,3.0,False
+xlmr,1,ur_k5,ur_k5+GA_g2,English (262),262,0.0,0.0,0.0,3.05,3.0,False
+xlmr,2,en,en+GA_g2,Native test (240),240,0.0,0.83,0.83,1.67,3.0,True
+xlmr,2,en,en+GA_g2,Translated (242),242,2.89,5.37,2.48,4.13,3.0,False
+xlmr,2,en,en+GA_g2,English (262),262,3.44,3.82,0.38,3.44,3.0,False
+xlmr,2,ur,ur+GA_g2,Native test (240),240,0.42,1.67,1.25,4.58,3.0,False
+xlmr,2,ur,ur+GA_g2,Translated (242),242,4.96,4.55,-0.41,3.31,3.0,False
+xlmr,2,ur,ur+GA_g2,English (262),262,4.96,2.67,-2.29,1.91,3.0,True
+xlmr,2,en_k5,en_k5+GA_g2,Native test (240),240,1.25,0.42,-0.83,2.92,3.0,True
+xlmr,2,en_k5,en_k5+GA_g2,Translated (242),242,1.24,0.41,-0.83,2.48,3.0,True
+xlmr,2,en_k5,en_k5+GA_g2,English (262),262,2.67,4.96,2.29,4.96,3.0,False
+xlmr,2,ur_k5,ur_k5+GA_g2,Native test (240),240,1.67,1.25,-0.42,4.58,3.0,False
+xlmr,2,ur_k5,ur_k5+GA_g2,Translated (242),242,0.83,2.07,1.24,3.72,3.0,False
+xlmr,2,ur_k5,ur_k5+GA_g2,English (262),262,0.0,0.76,0.76,3.44,3.0,False

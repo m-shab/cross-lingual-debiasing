@@ -17,7 +17,7 @@ Conditions per model and seed:
   en, ur                 M3's plain SentenceDebias, k=1 (first PCA row)
   en+GA, ur+GA           grammar-aware: same direction minus its grammar component (k_g=1)
   en_k5, ur_k5 (+GA)     ablation: k=5 bias directions
-  *+GA_g3                ablation: k_g=3 grammar directions (both bias directions, k=1 and k=5)
+  *+GA_g2, *+GA_g3       k_g=2 / k_g=3 grammar directions (k_g is chosen on the grammar dev split)
 "before" (the unmodified model) is scored once per model.
 
 Outputs under grammar/results_final/:
@@ -81,10 +81,13 @@ def conditions(V_en, V_ur, G3):
          "en_k5": V_en[:5], "ur_k5": V_ur[:5],
          "en_k5+GA": rm(V_en[:5], G1), "ur_k5+GA": rm(V_ur[:5], G1),
          "ur+GA_g3": rm(V_ur[:1], G3), "ur_k5+GA_g3": rm(V_ur[:5], G3),
-         "en+GA_g3": rm(V_en[:1], G3), "en_k5+GA_g3": rm(V_en[:5], G3)}
+         "en+GA_g3": rm(V_en[:1], G3), "en_k5+GA_g3": rm(V_en[:5], G3),
+         "en+GA_g2": rm(V_en[:1], G3[:2]), "ur+GA_g2": rm(V_ur[:1], G3[:2]),
+         "en_k5+GA_g2": rm(V_en[:5], G3[:2]), "ur_k5+GA_g2": rm(V_ur[:5], G3[:2])}
     for name, M in c.items():          # GA directions must be orthogonal to G
         if "+GA" in name:
-            assert ga.subspace_overlap(M, G3 if name.endswith("_g3") else G1) < 1e-6, name
+            G = G3 if name.endswith("_g3") else G3[:2] if name.endswith("_g2") else G1
+            assert ga.subspace_overlap(M, G) < 1e-6, name
     return c
 
 

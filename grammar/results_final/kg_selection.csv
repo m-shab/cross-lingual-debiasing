@@ -1,0 +1,7 @@
+model,k_g,dev_acc_mean,dev_acc_original,chosen
+mbert,1,81.667,81.0,True
+mbert,2,81.5,81.0,False
+mbert,3,81.5,81.0,False
+xlmr,1,70.667,79.0,False
+xlmr,2,79.0,79.0,True
+xlmr,3,79.0,79.0,False
